@@ -19,6 +19,9 @@ import { ActProjects } from '@/components/dom/ActProjects';
 import { ActContact } from '@/components/dom/ActContact';
 import { StarfieldBackground } from '@/components/dom/StarfieldBackground';
 import { ScrollTimelineScrubber } from '@/components/dom/ScrollTimelineScrubber';
+import { AskDhruvWidget } from '@/components/dom/AskDhruvWidget';
+import { InteractiveTerminalModal } from '@/components/dom/InteractiveTerminalModal';
+import { EasterEggsLayer } from '@/components/dom/EasterEggsLayer';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -71,6 +74,11 @@ export default function Home() {
 
       {/* Global Interactive Command Palette (Cmd+K) */}
       <CommandPalette />
+
+      {/* Interactive AI Twin, Developer Terminal & Easter Eggs */}
+      <AskDhruvWidget />
+      <InteractiveTerminalModal />
+      <EasterEggsLayer />
 
       {/* Top Floating Pill Navigation */}
       <Navigation activeScene={activeScene} />

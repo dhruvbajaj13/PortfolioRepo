@@ -21,6 +21,8 @@ import {
   Command,
   Zap,
   Send,
+  Sparkles,
+  Terminal,
 } from 'lucide-react';
 import { useTactileSound } from '@/hooks/useTactileSound';
 
@@ -51,6 +53,7 @@ export function CommandPalette() {
     playPop();
     try {
       await navigator.clipboard.writeText('d4bajaj@gmail.com');
+      window.dispatchEvent(new CustomEvent('celebrate-confetti'));
       showToast('Copied d4bajaj@gmail.com to clipboard! 📋');
     } catch {
       showToast('d4bajaj@gmail.com');
@@ -141,6 +144,42 @@ export function CommandPalette() {
     },
 
     // Actions
+    {
+      id: 'act-ai-twin',
+      category: 'Actions',
+      title: 'Ask Dhruv AI Twin',
+      subtitle: 'Chat with interactive portfolio assistant',
+      icon: Sparkles,
+      action: () => {
+        setIsOpen(false);
+        window.dispatchEvent(new CustomEvent('open-ask-dhruv'));
+      },
+      shortcut: 'I',
+    },
+    {
+      id: 'act-terminal',
+      category: 'Actions',
+      title: 'Open Interactive Terminal',
+      subtitle: 'Launch dhruvOS zsh shell (shortcut: `)',
+      icon: Terminal,
+      action: () => {
+        setIsOpen(false);
+        window.dispatchEvent(new CustomEvent('open-terminal'));
+      },
+      shortcut: '`',
+    },
+    {
+      id: 'act-overdrive',
+      category: 'Actions',
+      title: 'Toggle Overdrive Mode',
+      subtitle: 'Engage cyber-neon visual overdrive (or Konami code)',
+      icon: Zap,
+      action: () => {
+        setIsOpen(false);
+        window.dispatchEvent(new CustomEvent('toggle-overdrive'));
+      },
+      shortcut: 'O',
+    },
     {
       id: 'act-resume',
       category: 'Actions',
@@ -496,23 +535,6 @@ export function CommandPalette() {
           </div>
         )}
       </AnimatePresence>
-
-      {/* Floating Quick Action Hint Pill */}
-      <div className="fixed bottom-5 right-5 z-30 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full liquid-glass-pill shadow-[0_10px_30px_rgba(0,0,0,0.8)] text-[10px] font-mono text-white/50 select-none pointer-events-auto hover:border-white/30 transition-all">
-        <button
-          type="button"
-          onClick={() => {
-            playClick();
-            setIsOpen(true);
-          }}
-          className="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors"
-        >
-          <span className="px-1.5 py-0.5 rounded bg-white/10 text-white font-semibold">⌘K</span>
-          <span>Commands</span>
-        </button>
-        <span className="text-white/20">•</span>
-        <span className="text-white/40">1-8 Jump</span>
-      </div>
     </>
   );
 }

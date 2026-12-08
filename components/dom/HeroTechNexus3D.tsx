@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { Zap, RotateCcw, Activity } from 'lucide-react';
+import { Zap, RotateCcw, Activity, Sparkles } from 'lucide-react';
 import { useTactileSound } from '@/hooks/useTactileSound';
 
 interface TechNodeData {
@@ -109,8 +109,17 @@ export function HeroTechNexus3D() {
   const [fps, setFps] = useState(60);
 
   const overclockRef = useRef(false);
+  const scatterBoostRef = useRef(0);
   const triggerPulseRef = useRef<(() => void) | null>(null);
   const resetCameraRef = useRef<(() => void) | null>(null);
+
+  const handleScatter = useCallback(() => {
+    playWhoosh();
+    scatterBoostRef.current = 1.0;
+    if (triggerPulseRef.current) {
+      triggerPulseRef.current();
+    }
+  }, [playWhoosh]);
 
   // Trigger smooth pulse shockwave
   const handlePulse = useCallback(() => {
@@ -587,15 +596,23 @@ export function HeroTechNexus3D() {
         setActiveNode(null);
       }
 
+      // Decay scatter boost smoothly
+      if (scatterBoostRef.current > 0.005) {
+        scatterBoostRef.current *= 0.94;
+      } else {
+        scatterBoostRef.current = 0;
+      }
+
       // Update tech nodes & synaptic lines
       liveNodes.forEach((live, idx) => {
         const { data, pivot, nodeMesh, haloMesh, line, packet, currentPos } = live;
         const isHovered = currentlyHoveredId === data.id;
 
+        const dynamicRadius = data.orbitRadius * (1 + scatterBoostRef.current * 1.15);
         const angle = data.orbitPhase + elapsedTime * data.orbitSpeed * speedMultiplier;
-        const targetX = Math.cos(angle) * data.orbitRadius;
-        const targetZ = Math.sin(angle) * data.orbitRadius;
-        const targetY = Math.sin(angle * 1.5 + data.orbitTilt) * 0.48;
+        const targetX = Math.cos(angle) * dynamicRadius;
+        const targetZ = Math.sin(angle) * dynamicRadius;
+        const targetY = Math.sin(angle * 1.5 + data.orbitTilt) * (0.48 + scatterBoostRef.current * 0.9);
 
         currentPos.x += (targetX - currentPos.x) * 0.08;
         currentPos.y += (targetY - currentPos.y) * 0.08;
@@ -690,6 +707,15 @@ export function HeroTechNexus3D() {
             <Activity className="w-3 h-3 text-white/70" />
             <span>{fps} FPS</span>
           </div>
+
+          {/* Scatter Playground */}
+          <button
+            onClick={handleScatter}
+            className="p-1.5 rounded-full bg-black/40 hover:bg-black/80 border border-white/10 hover:border-white/30 text-white/60 hover:text-white transition-all backdrop-blur-md active:scale-95"
+            title="Scatter & assemble nodes"
+          >
+            <Sparkles className="w-3 h-3" />
+          </button>
 
           {/* Reset Camera Position */}
           <button

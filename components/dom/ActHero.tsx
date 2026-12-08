@@ -475,19 +475,6 @@ export function ActHero({
           className="w-full lg:w-[48%] flex flex-col items-center justify-center relative mt-2 lg:mt-0"
         >
           <div className="relative w-full max-w-md sm:max-w-[500px] lg:max-w-[560px] aspect-[16/11] sm:aspect-[16/10] rounded-3xl liquid-glass overflow-hidden flex flex-col border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.2)]">
-            {/* Viewport Header */}
-            <div className="flex items-center justify-between px-3.5 sm:px-4 py-2 border-b border-white/8 bg-white/[0.02]">
-              <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-[#FF5F57]/80" />
-                <div className="w-2 h-2 rounded-full bg-[#FEBC2E]/80" />
-                <div className="w-2 h-2 rounded-full bg-[#28C840]/80" />
-              </div>
-              <div className="font-mono text-[8.5px] sm:text-[9.5px] text-white/40 tracking-wider uppercase">
-                Interactive 3D Tech Nexus
-              </div>
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            </div>
-
             {/* 3D Canvas Viewport */}
             <div className="relative flex-1 w-full h-full overflow-hidden">
               <HeroTechNexus3D />

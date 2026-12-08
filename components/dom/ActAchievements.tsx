@@ -62,12 +62,12 @@ export function ActAchievements() {
   return (
     <section
       id="achievements"
-      className="relative w-full px-4 sm:px-8 md:px-16 py-16 sm:py-20 md:py-28 bg-transparent"
+      className="relative w-full px-4 sm:px-8 md:px-16 py-10 sm:py-20 md:py-28 bg-transparent"
     >
       <div className="max-w-5xl mx-auto">
 
         {/* Section Header */}
-        <div className="mb-8 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+        <div className="mb-5 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6">
           <div>
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -137,26 +137,26 @@ export function ActAchievements() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
-              className="group px-4 sm:px-7 py-3.5 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-6 hover:bg-white transition-all duration-300 cursor-pointer"
+              className="group px-3.5 sm:px-7 py-2.5 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6 hover:bg-white transition-all duration-300 cursor-pointer"
             >
               {/* Left: Index + Text */}
-              <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1">
-                <span className="font-mono text-xs font-bold text-white/40 group-hover:text-black/60 transition-colors shrink-0 pt-0.5 sm:pt-0">
+              <div className="flex items-start sm:items-center gap-2.5 sm:gap-4 flex-1">
+                <span className="font-mono text-[11px] sm:text-xs font-bold text-white/40 group-hover:text-black/60 transition-colors shrink-0 pt-0.5 sm:pt-0">
                   [{item.num}]
                 </span>
 
                 {/* Subtle bullet icon */}
-                <span className="w-1.5 h-1.5 rounded-full bg-white/40 group-hover:bg-black group-hover:scale-125 transition-all shrink-0 mt-2 sm:mt-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-white/40 group-hover:bg-black group-hover:scale-125 transition-all shrink-0 mt-1.5 sm:mt-0" />
 
                 {/* Direct exact point text - turns black on hover */}
-                <p className="font-sans text-sm sm:text-[15px] text-white/85 group-hover:text-black group-hover:font-medium leading-relaxed font-light transition-colors">
+                <p className="font-sans text-xs sm:text-[15px] text-white/85 group-hover:text-black group-hover:font-medium leading-snug sm:leading-relaxed font-light transition-colors">
                   {item.text}
                 </p>
               </div>
 
               {/* Right: Category Badge Pill */}
-              <div className="shrink-0 pl-7 sm:pl-0">
-                <span className="inline-block px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.02] font-mono text-[10px] text-white/60 group-hover:border-black/20 group-hover:bg-black/10 group-hover:text-black transition-colors whitespace-nowrap">
+              <div className="shrink-0 pl-6 sm:pl-0">
+                <span className="inline-block px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border border-white/10 bg-white/[0.02] font-mono text-[9px] sm:text-[10px] text-white/60 group-hover:border-black/20 group-hover:bg-black/10 group-hover:text-black transition-colors whitespace-nowrap">
                   {item.badge}
                 </span>
               </div>

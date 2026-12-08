@@ -88,12 +88,12 @@ export function ActTechStack() {
   return (
     <section
       id="skills"
-      className="relative w-full px-4 sm:px-8 md:px-16 py-16 sm:py-20 md:py-28 bg-transparent"
+      className="relative w-full px-4 sm:px-8 md:px-16 py-10 sm:py-20 md:py-28 bg-transparent"
     >
       <div className="max-w-6xl mx-auto">
 
         {/* Section Header */}
-        <div className="mb-6 sm:mb-10 md:mb-12">
+        <div className="mb-4 sm:mb-10 md:mb-12">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ export function ActTechStack() {
         {/* Full-width Responsive Tech Grid with Bento Spotlight Physics */}
         <motion.div
           layout
-          className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-2.5"
+          className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2.5"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((tech, i) => (
@@ -228,7 +228,7 @@ function TechCard({ tech, index }: { tech: TechItem; index: number }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl liquid-glass hover:border-white/40 transition-all duration-300 cursor-default overflow-hidden"
+      className="group relative flex flex-col items-center justify-center gap-1 sm:gap-1.5 p-2 sm:p-3 rounded-xl liquid-glass hover:border-white/40 transition-all duration-300 cursor-default overflow-hidden"
     >
       {/* Bento Spotlight radial glow that follows mouse cursor */}
       <div
@@ -254,14 +254,14 @@ function TechCard({ tech, index }: { tech: TechItem; index: number }) {
 
       {/* CORE Badge on top-right */}
       {tech.isCore && (
-        <div className="absolute top-1.5 right-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-sm shadow-sm">
+        <div className="hidden sm:flex absolute top-1.5 right-1.5 items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-sm shadow-sm">
           <span className="w-1 h-1 rounded-full bg-white shadow-[0_0_6px_#fff]" />
           <span className="text-[7.5px] font-mono font-bold tracking-wider text-white/80">CORE</span>
         </div>
       )}
 
       {/* Icon container with vibrant logo */}
-      <div className="relative z-10 w-9 h-9 rounded-lg flex items-center justify-center border border-white/10 bg-white/5 transition-all duration-300 group-hover:scale-110 group-hover:border-white/40 shadow-inner mt-0.5">
+      <div className="relative z-10 w-7 h-7 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border border-white/10 bg-white/5 transition-all duration-300 group-hover:scale-110 group-hover:border-white/40 shadow-inner mt-0.5">
         {!imgError ? (
           <img
             src={tech.logo}

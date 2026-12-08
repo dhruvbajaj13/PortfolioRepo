@@ -217,3 +217,14 @@ html.lenis, html.lenis body {
 .heading-hover-sweep:hover {
   text-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
 }
+
+/* Overdrive Easter Egg Mode */
+html.overdrive-mode .liquid-glass,
+html.overdrive-mode .liquid-glass-pill {
+  border-color: rgba(52, 211, 153, 0.28);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.08);
+}
+
+html.overdrive-mode .heading-hover-sweep {
+  text-shadow: 0 0 28px rgba(52, 211, 153, 0.28);
+}
