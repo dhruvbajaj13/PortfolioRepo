@@ -7,29 +7,37 @@ import { motion, AnimatePresence } from 'framer-motion';
 const HELLO_PATH =
   'M 60 212 C 105 192, 158 128, 172 68 C 180 36, 144 34, 132 72 C 118 118, 108 185, 104 224 C 112 174, 140 144, 168 144 C 194 144, 196 174, 192 206 C 190 226, 212 232, 238 220 C 274 204, 314 178, 320 152 C 325 130, 288 130, 272 156 C 254 184, 264 224, 300 226 C 332 228, 364 204, 388 174 C 420 136, 450 96, 460 64 C 468 36, 436 34, 422 70 C 406 112, 394 182, 400 212 C 404 232, 430 232, 456 208 C 488 178, 528 112, 542 64 C 550 36, 518 34, 504 70 C 488 112, 476 182, 482 212 C 486 232, 514 232, 546 204 C 570 184, 592 152, 622 146 C 586 144, 564 180, 576 212 C 588 236, 636 236, 656 206 C 674 178, 658 148, 624 146 C 638 162, 684 168, 718 144';
 
-export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
+export function CinematicPreloader({
+  onComplete,
+  onDissolveStart,
+}: {
+  onComplete: () => void;
+  onDissolveStart?: () => void;
+}) {
   const [done, setDone] = useState(false);
 
-  // Total preloader duration: ~3.4 seconds (draw ~2.1s + hold ~0.65s + exit ~0.5s)
+  // Total preloader duration: ~3.8s (draw ~2.1s + hold ~0.45s + silky cross-dissolve ~1.25s)
   useEffect(() => {
     const exitTimer = setTimeout(() => {
       setDone(true);
-    }, 2900);
+      onDissolveStart?.();
+    }, 2550);
 
     const completeTimer = setTimeout(() => {
       onComplete();
-    }, 3400);
+    }, 3800);
 
     return () => {
       clearTimeout(exitTimer);
       clearTimeout(completeTimer);
     };
-  }, [onComplete]);
+  }, [onComplete, onDissolveStart]);
 
   const handleSkip = () => {
     if (done) return;
     setDone(true);
-    setTimeout(onComplete, 450);
+    onDissolveStart?.();
+    setTimeout(onComplete, 1250);
   };
 
   return (
@@ -41,7 +49,7 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
           exit={{
             opacity: 0,
             scale: 1.03,
-            transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 1.25, ease: [0.22, 1, 0.36, 1] },
           }}
           onClick={handleSkip}
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#030303] overflow-hidden select-none cursor-pointer will-change-[opacity,transform]"
@@ -85,7 +93,7 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
               }}
             />
 
-            {/* Centre neutral glow — lifts the hello text ever so slightly */}
+            {/* Centre neutral glow */}
             <div
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[55vw] h-[55vw] max-w-[700px] max-h-[700px] rounded-full"
               style={{
@@ -94,7 +102,7 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
               }}
             />
 
-            {/* Deep vignette to push edges to pure black */}
+            {/* Deep vignette */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_75%_at_50%_50%,transparent_30%,rgba(2,2,2,0.82)_100%)]" />
           </div>
 

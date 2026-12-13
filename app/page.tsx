@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 import { useLenis } from '@/hooks/useLenis';
 import { CustomCursor } from '@/components/dom/CustomCursor';
@@ -25,6 +25,7 @@ import { EasterEggsLayer } from '@/components/dom/EasterEggsLayer';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
+  const [hasEntered, setHasEntered] = useState(false);
   const [activeScene, setActiveScene] = useState(0);
 
   // Initialize Lenis smooth scroll
@@ -61,8 +62,10 @@ export default function Home() {
       <AnimatePresence>
         {isLoading && (
           <CinematicPreloader
+            onDissolveStart={() => setHasEntered(true)}
             onComplete={() => {
               setIsLoading(false);
+              setHasEntered(true);
               setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
             }}
           />
@@ -86,8 +89,17 @@ export default function Home() {
       {/* Right-Side Minimalist Scroll Timeline Scrubber */}
       <ScrollTimelineScrubber activeScene={activeScene} />
 
-      {/* Natural Filmlike Continuous Layout */}
-      <div className="relative z-10 space-y-6 md:space-y-10">
+      {/* Natural Filmlike Continuous Layout (Silky wake-up synced with preloader dissolve) */}
+      <motion.div
+        initial={{ opacity: 0.3, scale: 0.965, y: 18 }}
+        animate={
+          hasEntered
+            ? { opacity: 1, scale: 1, y: 0 }
+            : { opacity: 0.3, scale: 0.965, y: 18 }
+        }
+        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 space-y-6 md:space-y-10 will-change-[opacity,transform]"
+      >
         <ActHero />
         <div className="w-full max-w-4xl mx-auto px-6 pointer-events-none">
           <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -117,7 +129,7 @@ export default function Home() {
           <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
         <ActContact />
-      </div>
+      </motion.div>
     </main>
   );
 }
