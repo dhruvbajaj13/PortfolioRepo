@@ -35,18 +35,18 @@ export function ActAbout() {
         <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-center lg:items-stretch">
 
           {/* Left — profile photo */}
-          <div className="w-full lg:w-[36%] flex justify-center">
+          <div className="w-full lg:w-[36%] flex justify-center items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative w-full aspect-square max-w-[260px] sm:max-w-[310px] lg:max-w-[350px] rounded-2xl overflow-hidden liquid-glass group shadow-2xl"
+              className="relative w-full max-w-[270px] sm:max-w-[320px] lg:max-w-[360px] rounded-2xl overflow-hidden liquid-glass group shadow-2xl"
             >
               <img
                 src="/images/dhruv_profile.jpg"
                 alt="Dhruv Bajaj"
-                className="w-full h-full object-cover opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                className="w-full h-auto block object-contain opacity-95 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
               />
             </motion.div>
           </div>
