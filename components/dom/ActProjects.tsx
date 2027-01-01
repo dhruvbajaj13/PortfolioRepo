@@ -214,20 +214,7 @@ function ProjectCardMedia({
   );
 }
 
-const FILTER_TABS = [
-  { id: 'all', label: 'All Projects', count: 4 },
-  { id: 'ai', label: 'AI & GenAI', count: 1 },
-  { id: 'fullstack', label: 'Full-Stack Apps', count: 1 },
-  { id: 'devtools', label: 'Systems & Cloud', count: 2 },
-] as const;
-
 export function ActProjects() {
-  const [activeTab, setActiveTab] = useState<typeof FILTER_TABS[number]['id']>('all');
-
-  const filteredProjects = activeTab === 'all'
-    ? PROJECTS_DATA
-    : PROJECTS_DATA.filter((p) => p.filterCategory === activeTab);
-
   return (
     <section id="projects" className="relative bg-transparent pt-8 pb-10 md:pt-14 md:pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -257,39 +244,13 @@ export function ActProjects() {
           </div>
         </div>
 
-        {/* Category Filter Pills Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5 sm:mb-6 -webkit-overflow-scrolling-touch">
-          {FILTER_TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-[10.5px] sm:text-[11px] transition-all duration-300 flex items-center gap-1.5 border whitespace-nowrap shrink-0 active:scale-95 ${
-                  isActive
-                    ? 'bg-white text-black font-bold border-white shadow-[0_0_16px_rgba(255,255,255,0.35)] scale-105'
-                    : 'liquid-glass-pill text-white/70 hover:border-white/35 hover:text-white'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className={`text-[8.5px] sm:text-[9.5px] px-1.5 py-0.2 rounded-full ${
-                  isActive ? 'bg-black/20 text-black font-bold' : 'bg-white/10 text-white/40'
-                }`}>
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 3 Rows × 2 Columns Responsive Grid */}
+        {/* 2 Rows × 2 Columns Responsive Grid */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((proj, i) => (
+            {PROJECTS_DATA.map((proj, i) => (
               <motion.div
                 key={proj.id}
                 layout
