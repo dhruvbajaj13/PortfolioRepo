@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="55%" stop-color="#0c0d12"/>
+      <stop offset="100%" stop-color="#06080b"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="25%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="rgba(239, 68, 68, 0.22)"/>
+      <stop offset="100%" stop-color="rgba(239, 68, 68, 0)"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="80%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="rgba(52, 211, 153, 0.16)"/>
+      <stop offset="100%" stop-color="rgba(52, 211, 153, 0)"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.06)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#glowRed)"/>
+  <rect width="960" height="540" fill="url(#glowEmerald)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="0" y1="90" x2="960" y2="90"/>
+    <line x1="0" y1="180" x2="960" y2="180"/>
+    <line x1="0" y1="270" x2="960" y2="270"/>
+    <line x1="0" y1="360" x2="960" y2="360"/>
+    <line x1="0" y1="450" x2="960" y2="450"/>
+    <line x1="160" y1="0" x2="160" y2="540"/>
+    <line x1="320" y1="0" x2="320" y2="540"/>
+    <line x1="480" y1="0" x2="480" y2="540"/>
+    <line x1="640" y1="0" x2="640" y2="540"/>
+    <line x1="800" y1="0" x2="800" y2="540"/>
+  </g>
+
+  <!-- Left Panel: Terminal Session -->
+  <rect x="44" y="48" width="470" height="444" rx="18" fill="#0b0c10" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <rect x="44" y="48" width="470" height="42" rx="18" fill="rgba(255,255,255,0.03)"/>
+  <circle cx="70" cy="69" r="5.5" fill="#FF5F56"/>
+  <circle cx="90" cy="69" r="5.5" fill="#FFBD2E"/>
+  <circle cx="110" cy="69" r="5.5" fill="#27C93F"/>
+  <text x="142" y="73" fill="rgba(255,255,255,0.45)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">redis-cli -p 6379 — MiniRedis (Java 17)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <text x="68" y="124" fill="#34d399">$ ./build.sh server</text>
+    <text x="68" y="148" fill="rgba(255,255,255,0.55)">[WAL] Replaying 1,420 entries... OK (4ms)</text>
+    <text x="68" y="172" fill="rgba(255,255,255,0.55)">[Engine] 32 lock-striped shards ready on :6379</text>
+
+    <text x="68" y="214" fill="#ffffff">127.0.0.1:6379&gt; <tspan fill="#38bdf8">SET</tspan> session:dhruv active EX 60</text>
+    <text x="68" y="238" fill="#34d399">OK</text>
+
+    <text x="68" y="276" fill="#ffffff">127.0.0.1:6379&gt; <tspan fill="#38bdf8">ZADD</tspan> board 50 asha 90 ravi</text>
+    <text x="68" y="300" fill="#fbbf24">(integer) 2</text>
+
+    <text x="68" y="338" fill="#ffffff">127.0.0.1:6379&gt; <tspan fill="#38bdf8">ZRANGE</tspan> board 0 -1 WITHSCORES</text>
+    <text x="68" y="362" fill="rgba(255,255,255,0.75)">1) "asha"   2) "50"   3) "ravi"   4) "90"</text>
+
+    <text x="68" y="400" fill="#ffffff">127.0.0.1:6379&gt; <tspan fill="#38bdf8">MULTI</tspan> / <tspan fill="#38bdf8">EXEC</tspan></text>
+    <text x="68" y="424" fill="#34d399">QUEUED → 1) OK  2) (integer) 3</text>
+
+    <text x="68" y="464" fill="rgba(255,255,255,0.4)">RESP Protocol • Zero External Libraries</text>
+  </g>
+
+  <!-- Right Panel: Architecture Cards -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, sans-serif">
+    <text x="548" y="76" fill="#ef4444" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2" font-weight="700">CORE ENGINE ARCHITECTURE</text>
+    <text x="548" y="114" fill="#ffffff" font-size="34" font-weight="900" letter-spacing="-1">MiniRedis</text>
+    <text x="548" y="140" fill="rgba(255,255,255,0.6)" font-size="14">In-Memory Key-Value Store in Core Java</text>
+
+    <!-- Node 1 -->
+    <rect x="548" y="170" width="368" height="66" rx="14" fill="url(#cardBg)" stroke="rgba(255,255,255,0.14)"/>
+    <circle cx="576" cy="203" r="6" fill="#ef4444"/>
+    <text x="596" y="198" fill="#ffffff" font-size="15" font-weight="700">32 Lock-Striped Shards</text>
+    <text x="596" y="219" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="12">HashMap + ReentrantLock • Deadlock-free</text>
+
+    <!-- Node 2 -->
+    <rect x="548" y="252" width="368" height="66" rx="14" fill="url(#cardBg)" stroke="rgba(255,255,255,0.14)"/>
+    <circle cx="576" cy="285" r="6" fill="#38bdf8"/>
+    <text x="596" y="280" fill="#ffffff" font-size="15" font-weight="700">5 Native Data Structures</text>
+    <text x="596" y="301" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="12">Skip List ZSet • Ring Buffer List • Hash • Set</text>
+
+    <!-- Node 3 -->
+    <rect x="548" y="334" width="368" height="66" rx="14" fill="url(#cardBg)" stroke="rgba(255,255,255,0.14)"/>
+    <circle cx="576" cy="367" r="6" fill="#34d399"/>
+    <text x="596" y="362" fill="#ffffff" font-size="15" font-weight="700">WAL Persistence &amp; Replication</text>
+    <text x="596" y="383" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="12">Crash Recovery • COMPACT • Primary-Replica</text>
+
+    <!-- Node 4 -->
+    <rect x="548" y="416" width="368" height="66" rx="14" fill="url(#cardBg)" stroke="rgba(255,255,255,0.14)"/>
+    <circle cx="576" cy="449" r="6" fill="#a855f7"/>
+    <text x="596" y="444" fill="#ffffff" font-size="15" font-weight="700">TTL Expiry, LRU &amp; Transactions</text>
+    <text x="596" y="465" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="12">Lazy + Background Cleaner • MULTI/EXEC • AUTH</text>
+  </g>
+</svg>

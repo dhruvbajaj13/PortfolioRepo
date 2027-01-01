@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ArrowUpRight, Check, Layers, X } from 'lucide-react';
+import { Github, ArrowUpRight, Check } from 'lucide-react';
 
 export interface ProjectItem {
   id: string;
@@ -24,7 +24,41 @@ export interface ProjectItem {
 }
 
 export const PROJECTS_DATA: ProjectItem[] = [
-  // ─── Row 1 ───────────────────────────────────────────────────────────
+  // ─── 1. MiniRedis ────────────────────────────────────────────────────
+  {
+    id: 'miniredis',
+    title: 'MiniRedis – In-Memory Key-Value Engine',
+    tagline: 'Redis-Compatible Database in Core Java (Zero External Libraries)',
+    category: 'Systems & Databases',
+    filterCategory: 'devtools',
+    image: '/images/miniredis_cover.svg',
+    browserUrl: 'https://github.com/dhruvbajaj13/MiniRedis',
+    problem: 'Understanding concurrent storage engines, persistence, and network protocols requires building beyond high-level frameworks.',
+    solution: 'Built a Redis-compatible TCP server in pure Java 17+ implementing RESP parsing, 32 lock-striped shards (HashMap + ReentrantLock), write-ahead logging (WAL) with COMPACT crash recovery, and primary-replica snapshot + stream replication.',
+    features: ['32 Lock-Striped Shards', 'WAL & Crash Recovery', 'Primary-Replica Sync', 'MULTI/EXEC & Skip List ZSet'],
+    techStack: ['Java 17+', 'TCP / RESP Protocol', 'ReentrantLock', 'Write-Ahead Log', 'Skip List', 'LRU Eviction'],
+    github: 'https://github.com/dhruvbajaj13/MiniRedis',
+    liveDemo: 'https://github.com/dhruvbajaj13/MiniRedis#readme',
+  },
+
+  // ─── 2. RAG AI Agent ─────────────────────────────────────────────────
+  {
+    id: 'rag-agent',
+    title: 'RAG AI Agent with Web Search',
+    tagline: 'Autonomous Document Intelligence & Live Search',
+    category: 'GenAI & Agents',
+    filterCategory: 'ai',
+    image: '/images/rag_agent.png',
+    browserUrl: 'https://github.com/dhruvbajaj13/RAG-Based-AI-Document-Agent',
+    problem: 'Standard LLMs hallucinate outdated information and cannot securely reason over proprietary internal documents or live web facts.',
+    solution: 'Hybrid agentic RAG system built on LangChain and LangGraph with Pinecone vector embeddings, Groq Llama inference, semantic query routing, and real-time DuckDuckGo search fallback with citations.',
+    features: ['Hybrid Vector Retrieval', 'Document Page Citations', 'Live Search Fallback', 'Conversational Memory'],
+    techStack: ['Python', 'LangChain', 'LangGraph', 'Pinecone', 'Hugging Face', 'Streamlit', 'Groq', 'Llama', 'FastAPI'],
+    github: 'https://github.com/dhruvbajaj13/RAG-Based-AI-Document-Agent',
+    liveDemo: 'https://github.com/dhruvbajaj13/RAG-Based-AI-Document-Agent',
+  },
+
+  // ─── 3. SPLITR ───────────────────────────────────────────────────────
   {
     id: 'splitr',
     title: 'SPLITR – AI Based Expense Splitting Platform',
@@ -42,38 +76,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     github: 'https://github.com/dhruvbajaj13/Splitr',
     liveDemo: 'https://splitr-q9gg.vercel.app',
   },
-  {
-    id: 'rag-agent',
-    title: 'RAG AI Agent with Web Search',
-    tagline: 'Autonomous Document Intelligence & Live Search',
-    category: 'GenAI & Agents',
-    filterCategory: 'ai',
-    image: '/images/rag_agent.png',
-    browserUrl: 'https://github.com/dhruvbajaj13/RAG-Based-AI-Document-Agent',
-    problem: 'Standard LLMs hallucinate outdated information and cannot securely reason over proprietary internal documents or live web facts.',
-    solution: 'Hybrid agentic RAG system built on LangChain and LangGraph with Pinecone vector embeddings, Groq Llama inference, semantic query routing, and real-time DuckDuckGo search fallback with citations.',
-    features: ['Hybrid Vector Retrieval', 'Document Page Citations', 'Live Search Fallback', 'Conversational Memory'],
-    techStack: ['Python', 'LangChain', 'LangGraph', 'Pinecone', 'Hugging Face', 'Streamlit', 'Groq', 'Llama', 'FastAPI'],
-    github: 'https://github.com/dhruvbajaj13/RAG-Based-AI-Document-Agent',
-    liveDemo: 'https://github.com/dhruvbajaj13/RAG-Based-AI-Document-Agent',
-  },
 
-  // ─── Row 2 ───────────────────────────────────────────────────────────
-  {
-    id: 'stock-market-analyser',
-    title: 'Stock Market Analyzer',
-    tagline: 'Real-Time Equity Analytics & Technical Indicators',
-    category: 'FinTech & Analytics',
-    filterCategory: 'fullstack',
-    image: '/images/stock_analyser.png',
-    browserUrl: 'https://stock-market-analyzer-we8x.vercel.app',
-    problem: 'Retail investors struggle with fragmented platforms for analyzing real-time stock quotes, candlestick patterns, and technical indicators.',
-    solution: 'Modern financial dashboard featuring real-time equity quotes, interactive candlestick charts, automated RSI/MACD indicators, and personalized watchlist tracking.',
-    features: ['Real-Time Stock Quotes', 'Candlestick Charts', 'Technical Indicators (RSI/MACD)', 'Watchlist Tracker'],
-    techStack: ['Next.js', 'TypeScript', 'MongoDB', 'Nodemailer', 'Express.js', 'Node.js'],
-    github: 'https://github.com/dhruvbajaj13/Stock-Market-Analyzer',
-    liveDemo: 'https://stock-market-analyzer-we8x.vercel.app/',
-  },
+  // ─── 4. CODECRAFT ────────────────────────────────────────────────────
   {
     id: 'codecraft',
     title: 'CODECRAFT – SAAS CODE EDITOR AND IDE',
@@ -90,40 +94,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     techStack: ['Next.js', 'TypeScript', 'Convex', 'Clerk', 'Webhooks', 'Razorpay', 'Tailwind CSS', 'shadcn/ui'],
     github: 'https://github.com/dhruvbajaj13/CodeCraft',
     liveDemo: 'https://code-craft-two-livid.vercel.app',
-  },
-
-  // ─── Row 3 ───────────────────────────────────────────────────────────
-  {
-    id: 'synthex',
-    title: 'SYNTHEX AI Chrome Extension',
-    tagline: 'AI Web Productivity Chrome Extension',
-    category: 'Browser Extensions',
-    filterCategory: 'ai',
-    image: '/images/synthex.png',
-    browserUrl: 'https://github.com/dhruvbajaj13/Synthex',
-    problem: 'Constantly switching tabs to prompt AI assistants interrupts reading focus, email drafting, and online research.',
-    solution: 'Manifest V3 Chrome Extension providing contextual Gemini AI actions directly on highlighted webpage text with one-click summarization and smart reply drafting.',
-    features: ['Contextual Selection Menu', 'Smart Email Drafter', 'One-Click Summarizer', 'Zero Tab Switching'],
-    techStack: ['JavaScript', 'Manifest V3', 'Chrome Extension APIs', 'Gemini AI API', 'Tailwind CSS'],
-    github: 'https://github.com/dhruvbajaj13/Synthex',
-    liveDemo: 'https://github.com/dhruvbajaj13/Synthex',
-  },
-  {
-    id: 'cleancity',
-    title: 'CleanCity',
-    tagline: 'Smart Waste Management Platform with IoT Telemetry',
-    category: 'IoT & Smart Cities',
-    filterCategory: 'devtools',
-    image: '/images/cleancity_home.png',
-    images: ['/images/cleancity_home.png', '/images/cleancity_about.png', '/images/cleancity_dashboard.png'],
-    imageLabels: ['Home', 'About', 'Dashboard'],
-    browserUrl: 'https://clean-city-sih.vercel.app',
-    problem: 'Overflowing municipal bins and unaddressed illegal waste dumping cause severe sanitation hazards and delayed municipal intervention.',
-    solution: 'Smart platform connecting citizen waste reporting, gamified token rewards, municipal dispatch routing with Leaflet Maps, and Supabase backend telemetry.',
-    features: ['Waste Report Verification', 'Gamified Token Rewards', 'Impact Leaderboard', 'Municipal Dispatch Map'],
-    techStack: ['React.js', 'Supabase', 'JavaScript', 'Leaflet Maps', 'Tailwind CSS'],
-    github: 'https://github.com/dhruvbajaj13/CleanCity-SIH',
-    liveDemo: 'https://clean-city-sih.vercel.app/',
   },
 ];
 
@@ -245,15 +215,14 @@ function ProjectCardMedia({
 }
 
 const FILTER_TABS = [
-  { id: 'all', label: 'All Projects', count: 6 },
-  { id: 'ai', label: 'AI & GenAI', count: 2 },
-  { id: 'fullstack', label: 'Full-Stack Apps', count: 2 },
-  { id: 'devtools', label: 'Cloud & Systems', count: 2 },
+  { id: 'all', label: 'All Projects', count: 4 },
+  { id: 'ai', label: 'AI & GenAI', count: 1 },
+  { id: 'fullstack', label: 'Full-Stack Apps', count: 1 },
+  { id: 'devtools', label: 'Systems & Cloud', count: 2 },
 ] as const;
 
 export function ActProjects() {
   const [activeTab, setActiveTab] = useState<typeof FILTER_TABS[number]['id']>('all');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const filteredProjects = activeTab === 'all'
     ? PROJECTS_DATA
@@ -283,7 +252,7 @@ export function ActProjects() {
               Projects
             </motion.h2>
             <span className="font-mono text-[10.5px] text-white/40 tracking-wider">
-              [ 6 Featured Applications · Production Code &amp; Deployed Apps ]
+              [ 4 Featured Applications · Systems, AI &amp; Deployed Apps ]
             </span>
           </div>
         </div>
@@ -384,18 +353,8 @@ export function ActProjects() {
                     )}
                   </div>
 
-                  {/* Card Bottom: Deep Dive + GitHub & Live Demo Action Buttons */}
-                  <div className="pt-2.5 border-t border-white/8 flex items-center justify-between gap-2 sm:gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(proj)}
-                      className="px-3 py-1.5 sm:py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-white/30 text-white/75 hover:text-white text-xs font-mono font-medium transition-all duration-200 flex items-center gap-1.5 active:scale-95"
-                      title="View Architecture & Deep Dive"
-                    >
-                      <Layers className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Deep Dive</span>
-                    </button>
-                    <div className="flex items-center gap-2 sm:gap-2.5 flex-1 sm:flex-initial justify-end">
+                  {/* Card Bottom: Enhanced GitHub & Live Demo Action Buttons */}
+                  <div className="pt-2.5 border-t border-white/8 flex items-center justify-end gap-2 sm:gap-2.5">
                     <a
                       href={proj.github}
                       target="_blank"
@@ -416,7 +375,6 @@ export function ActProjects() {
                       <span>Live Demo</span>
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
                     </a>
-                    </div>
                   </div>
 
                 </div>
@@ -426,139 +384,21 @@ export function ActProjects() {
           </AnimatePresence>
         </motion.div>
 
-      </div>
-
-      {/* ─── Project Architecture Deep Dive Modal ─── */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+        {/* Bottom More Projects CTA -> GitHub */}
+        <div className="mt-8 sm:mt-10 flex justify-center">
+          <a
+            href="https://github.com/dhruvbajaj13?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full liquid-glass-pill border border-white/20 hover:border-white/45 text-xs sm:text-sm font-mono text-white/85 hover:text-white shadow-[0_12px_35px_rgba(0,0,0,0.7)] hover:scale-[1.03] active:scale-95 transition-all duration-200"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-2xl liquid-glass border border-white/15 bg-[#0a0a0c]/95 shadow-2xl overflow-hidden max-h-[85vh] flex flex-col"
-            >
-              {/* macOS Header */}
-              <div className="px-4 py-3 bg-white/[0.04] border-b border-white/10 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(null)}
-                    className="w-3 h-3 rounded-full bg-[#FF5F56]"
-                    aria-label="Close modal"
-                  />
-                  <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                  <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                  <span className="ml-2 text-xs font-mono text-white/60">
-                    architecture://{selectedProject.id}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  className="p-1 text-white/50 hover:text-white transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+            <Github className="w-4 h-4 text-white/80 group-hover:text-white transition-colors" />
+            <span>For more projects, explore GitHub</span>
+            <ArrowUpRight className="w-4 h-4 text-white/60 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+          </a>
+        </div>
 
-              {/* Body */}
-              <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">
-                    {selectedProject.category}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-display font-black text-white mt-1">
-                    {selectedProject.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/65 mt-1">{selectedProject.tagline}</p>
-                </div>
-
-                {/* System Pipeline Flow */}
-                <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-white/45 mb-2.5">
-                    System Flow
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                    <span className="px-2.5 py-1 rounded-lg bg-white/[0.07] border border-white/15 text-white">
-                      Client UI ({selectedProject.techStack[0]})
-                    </span>
-                    <span className="text-emerald-400">→</span>
-                    <span className="px-2.5 py-1 rounded-lg bg-white/[0.07] border border-white/15 text-white">
-                      Core Engine ({selectedProject.techStack[1] || 'API'})
-                    </span>
-                    <span className="text-emerald-400">→</span>
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-400/15 border border-emerald-400/30 text-emerald-300">
-                      {selectedProject.techStack[2] || 'Data / AI Layer'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-rose-300 mb-1.5">
-                      Problem
-                    </div>
-                    <p className="text-xs text-white/75 leading-relaxed">{selectedProject.problem}</p>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 mb-1.5">
-                      Architecture & Solution
-                    </div>
-                    <p className="text-xs text-white/75 leading-relaxed">{selectedProject.solution}</p>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-white/45 mb-2">
-                    Key Engineering Highlights
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {selectedProject.features.map((feat) => (
-                      <div
-                        key={feat}
-                        className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-white/85"
-                      >
-                        <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-white/10 flex items-center justify-end gap-2.5">
-                  <a
-                    href={selectedProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl liquid-glass border border-white/15 text-xs font-mono text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    Source Code
-                  </a>
-                  <a
-                    href={selectedProject.liveDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-white/90 transition-colors flex items-center gap-1.5"
-                  >
-                    Open Live
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
     </section>
   );
 }
