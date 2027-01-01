@@ -19,7 +19,7 @@ export interface ExperienceItem {
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'gomed',
-    role: 'Full Stack Developer Intern',
+    role: 'Software Developer Intern',
     company: 'GOMed',
     location: 'Delhi, India · Hybrid',
     duration: 'May 2026 – July 2026',
